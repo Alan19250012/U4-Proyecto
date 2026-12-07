@@ -3,15 +3,25 @@
 # Todas las vistas se renderizan en el servidor con Jinja2, nada de
 # renderizar con JavaScript en el cliente.
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request, Depends, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from database import get_connection
+from database import get_connection, inicializar_base
 import seguridad
 
-app = FastAPI(title="Sistema de inventario")
+
+@asynccontextmanager
+async def lifespan(app):
+    # Al arrancar se crean las tablas y los datos de prueba si faltan.
+    inicializar_base()
+    yield
+
+
+app = FastAPI(title="Sistema de inventario", lifespan=lifespan)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")

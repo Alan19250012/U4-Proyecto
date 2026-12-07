@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar movimiento{% endblock %}
+{% block contenido %}
+<h1>Registrar movimiento</h1>
+{% if error %}<p class="flash error">{{ error }}</p>{% endif %}
+
+<form method="post" action="/movimientos/nuevo">
+  <label for="producto_id">Producto</label>
+  <select id="producto_id" name="producto_id" required>
+    {% for p in productos %}
+    <option value="{{ p[0] }}" {% if valores and valores.producto_id == p[0] %}selected{% endif %}>{{ p[1] }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="tipo">Tipo</label>
+  <select id="tipo" name="tipo" required>
+    <option value="entrada" {% if valores and valores.tipo == 'entrada' %}selected{% endif %}>Entrada</option>
+    <option value="salida" {% if valores and valores.tipo == 'salida' %}selected{% endif %}>Salida</option>
+  </select>
+
+  <label for="cantidad">Cantidad</label>
+  <input type="number" id="cantidad" name="cantidad" min="1" required value="{{ valores.cantidad if valores else '' }}">
+
+  <label for="nota">Nota (opcional)</label>
+  <input type="text" id="nota" name="nota" maxlength="255" value="{{ valores.nota if valores else '' }}">
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <a class="boton-secundario" href="/movimientos">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

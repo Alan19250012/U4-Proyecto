@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1>Panel de control</h1>
+<p class="subtitulo">Resumen general del inventario.</p>
+<div class="tarjetas">
+  <div class="tarjeta">
+    <span class="numero">{{ total_productos }}</span>
+    <p>Productos activos</p>
+  </div>
+  <div class="tarjeta">
+    <span class="numero">{{ total_categorias }}</span>
+    <p>Categorias</p>
+  </div>
+  <div class="tarjeta">
+    <span class="numero">{{ total_movimientos }}</span>
+    <p>Movimientos</p>
+  </div>
+  <div class="tarjeta {% if stock_bajo > 0 %}alerta{% endif %}">
+    <span class="numero">{{ stock_bajo }}</span>
+    <p>Productos con stock bajo</p>
+  </div>
+</div>
+{% endblock %}

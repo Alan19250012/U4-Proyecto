@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Productos{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <h1>Productos</h1>
+  <a class="boton-primario" href="/productos/nuevo">Nuevo producto</a>
+</div>
+
+<form class="buscador" method="get" action="/productos">
+  <input type="text" name="q" value="{{ q }}" placeholder="Buscar por nombre" aria-label="Buscar producto">
+  <button type="submit">Buscar</button>
+  {% if q %}<a href="/productos" class="boton-secundario">Limpiar</a>{% endif %}
+</form>
+
+{% if productos %}
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Categoria</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in productos %}
+    <tr>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.categoria }}</td>
+      <td>${{ "%.2f"|format(p.precio) }}</td>
+      <td class="{% if p.stock <= 5 %}stock-bajo{% endif %}">{{ p.stock }}</td>
+      <td class="acciones-celda">
+        <a href="/productos/{{ p.id }}/editar">Editar</a>
+        <a href="/productos/{{ p.id }}/eliminar" class="enlace-peligro">Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="estado-vacio">No hay productos{% if q %} que coincidan con "{{ q }}"{% endif %}.</p>
+{% endif %}
+{% endblock %}

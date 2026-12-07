@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar producto' if producto else 'Nuevo producto' }}{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar producto' if producto else 'Nuevo producto' }}</h1>
+{% if error %}<p class="flash error">{{ error }}</p>{% endif %}
+
+<form method="post" action="{{ '/productos/' ~ producto.id ~ '/editar' if producto else '/productos/nuevo' }}">
+  <label for="nombre">Nombre</label>
+  <input type="text" id="nombre" name="nombre" required maxlength="120" value="{{ producto.nombre if producto else '' }}">
+
+  <label for="descripcion">Descripcion</label>
+  <textarea id="descripcion" name="descripcion" rows="3">{{ producto.descripcion if producto and producto.descripcion else '' }}</textarea>
+
+  <label for="precio">Precio</label>
+  <input type="number" id="precio" name="precio" min="0" step="0.01" required value="{{ producto.precio if producto else '' }}">
+
+  <label for="stock">Stock</label>
+  <input type="number" id="stock" name="stock" min="0" required value="{{ producto.stock if producto else '' }}">
+
+  <label for="categoria_id">Categoria</label>
+  <select id="categoria_id" name="categoria_id" required>
+    {% for cat in categorias %}
+    <option value="{{ cat[0] }}" {% if producto and producto.categoria_id == cat[0] %}selected{% endif %}>{{ cat[1] }}</option>
+    {% endfor %}
+  </select>
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <a class="boton-secundario" href="/productos">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

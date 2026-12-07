@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <h1>Usuarios</h1>
+  <a class="boton-primario" href="/usuarios/nuevo">Nuevo usuario</a>
+</div>
+
+{% if usuarios %}
+<table>
+  <thead>
+    <tr>
+      <th>Usuario</th>
+      <th>Nombre completo</th>
+      <th>Rol</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in usuarios %}
+    <tr>
+      <td>{{ u.nombre_usuario }}</td>
+      <td>{{ u.nombre_completo }}</td>
+      <td>{{ u.rol }}</td>
+      <td>{{ 'Activo' if u.activo else 'Inactivo' }}</td>
+      <td class="acciones-celda">
+        <a href="/usuarios/{{ u.id }}/editar">Editar</a>
+        <a href="/usuarios/{{ u.id }}/eliminar" class="enlace-peligro">Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="estado-vacio">No hay usuarios registrados.</p>
+{% endif %}
+{% endblock %}

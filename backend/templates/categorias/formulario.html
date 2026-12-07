@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar categoria' if categoria else 'Nueva categoria' }}{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar categoria' if categoria else 'Nueva categoria' }}</h1>
+{% if error %}<p class="flash error">{{ error }}</p>{% endif %}
+
+<form method="post" action="{{ '/categorias/' ~ categoria.id ~ '/editar' if categoria else '/categorias/nuevo' }}">
+  <label for="nombre">Nombre</label>
+  <input type="text" id="nombre" name="nombre" required maxlength="80" value="{{ categoria.nombre if categoria else '' }}">
+
+  <label for="descripcion">Descripcion</label>
+  <textarea id="descripcion" name="descripcion" rows="3">{{ categoria.descripcion if categoria and categoria.descripcion else '' }}</textarea>
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <a class="boton-secundario" href="/categorias">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

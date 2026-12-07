@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesion{% endblock %}
+{% block contenido %}
+<div class="login-caja">
+  <h1>Iniciar sesion</h1>
+  <p class="subtitulo">Sistema de inventario</p>
+  {% if error %}<p class="flash error">{{ error }}</p>{% endif %}
+  <form method="post" action="/login">
+    <label for="nombre_usuario">Usuario</label>
+    <input type="text" id="nombre_usuario" name="nombre_usuario" required autofocus>
+    <label for="password">Contrasena</label>
+    <input type="password" id="password" name="password" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="ayuda">Usuarios de prueba: admin / admin123 y operador / operador123</p>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Categorias{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <h1>Categorias</h1>
+  <a class="boton-primario" href="/categorias/nuevo">Nueva categoria</a>
+</div>
+
+{% if categorias %}
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Descripcion</th>
+      <th>Productos</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in categorias %}
+    <tr>
+      <td>{{ c.nombre }}</td>
+      <td>{{ c.descripcion if c.descripcion else '' }}</td>
+      <td>{{ c.total }}</td>
+      <td class="acciones-celda">
+        <a href="/categorias/{{ c.id }}/editar">Editar</a>
+        <a href="/categorias/{{ c.id }}/eliminar" class="enlace-peligro">Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="estado-vacio">No hay categorias registradas.</p>
+{% endif %}
+{% endblock %}

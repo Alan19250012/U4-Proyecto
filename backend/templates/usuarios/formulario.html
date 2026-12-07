@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar usuario' if usuario_editar else 'Nuevo usuario' }}{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar usuario' if usuario_editar else 'Nuevo usuario' }}</h1>
+{% if error %}<p class="flash error">{{ error }}</p>{% endif %}
+
+<form method="post" action="{{ '/usuarios/' ~ usuario_editar.id ~ '/editar' if usuario_editar else '/usuarios/nuevo' }}">
+  <label for="nombre_usuario">Nombre de usuario</label>
+  <input type="text" id="nombre_usuario" name="nombre_usuario" required maxlength="50" value="{{ usuario_editar.nombre_usuario if usuario_editar else '' }}">
+
+  <label for="nombre_completo">Nombre completo</label>
+  <input type="text" id="nombre_completo" name="nombre_completo" required maxlength="100" value="{{ usuario_editar.nombre_completo if usuario_editar else '' }}">
+
+  <label for="rol">Rol</label>
+  <select id="rol" name="rol" required>
+    <option value="operador" {% if usuario_editar and usuario_editar.rol == 'operador' %}selected{% endif %}>Operador</option>
+    <option value="administrador" {% if usuario_editar and usuario_editar.rol == 'administrador' %}selected{% endif %}>Administrador</option>
+  </select>
+
+  {% if usuario_editar %}
+  <label for="activo">Activo</label>
+  <input type="checkbox" id="activo" name="activo" {% if usuario_editar.activo %}checked{% endif %}>
+  {% endif %}
+
+  <label for="password">{{ 'Contrasena' if not usuario_editar else 'Nueva contrasena (deja vacio para no cambiarla)' }}</label>
+  <input type="password" id="password" name="password" {% if not usuario_editar %}required{% endif %}>
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <a class="boton-secundario" href="/usuarios">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

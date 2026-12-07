@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Inventario{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navegacion principal">
+    <span class="logo">Inventario</span>
+    {% if usuario %}
+    <div class="menu">
+      <a href="/">Inicio</a>
+      <a href="/productos">Productos</a>
+      <a href="/movimientos">Movimientos</a>
+      <a href="/reportes">Reportes</a>
+      {% if usuario.rol == 'administrador' %}
+      <a href="/categorias">Categorias</a>
+      <a href="/usuarios">Usuarios</a>
+      {% endif %}
+      <span class="usuario">{{ usuario.nombre_completo }} ({{ usuario.rol }})</span>
+      <a href="/logout" class="salir">Salir</a>
+    </div>
+    {% endif %}
+  </nav>
+
+  <main class="contenido">
+    {% set msg = request.query_params.get('msg') %}
+    {% set tipo = request.query_params.get('tipo') or 'exito' %}
+    {% if msg %}
+    <p class="flash {{ tipo }}" role="status">{{ msg }}</p>
+    {% endif %}
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

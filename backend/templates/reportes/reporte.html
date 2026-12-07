@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}Reportes{% endblock %}
+{% block contenido %}
+<h1>Reporte de movimientos</h1>
+
+<form class="filtros" method="get" action="/reportes">
+  <div class="campo">
+    <label for="desde">Desde</label>
+    <input type="date" id="desde" name="desde" value="{{ desde }}">
+  </div>
+  <div class="campo">
+    <label for="hasta">Hasta</label>
+    <input type="date" id="hasta" name="hasta" value="{{ hasta }}">
+  </div>
+  <div class="campo">
+    <label for="tipo">Tipo</label>
+    <select id="tipo" name="tipo">
+      <option value="">Todos</option>
+      <option value="entrada" {% if tipo == 'entrada' %}selected{% endif %}>Entradas</option>
+      <option value="salida" {% if tipo == 'salida' %}selected{% endif %}>Salidas</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label for="producto_id">Producto</label>
+    <select id="producto_id" name="producto_id">
+      <option value="">Todos</option>
+      {% for p in productos %}
+      <option value="{{ p[0] }}" {% if producto_id == p[0]|string %}selected{% endif %}>{{ p[1] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="campo acciones">
+    <button type="submit">Filtrar</button>
+    <a class="boton-secundario" href="/reportes">Limpiar</a>
+  </div>
+</form>
+
+<div class="resumen">
+  <p>Entradas: <strong>{{ total_entradas }}</strong></p>
+  <p>Salidas: <strong>{{ total_salidas }}</strong></p>
+</div>
+
+{% if movimientos %}
+<table>
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Producto</th>
+      <th>Tipo</th>
+      <th>Cantidad</th>
+      <th>Usuario</th>
+      <th>Nota</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in movimientos %}
+    <tr>
+      <td>{{ m.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+      <td>{{ m.producto }}</td>
+      <td><span class="etiqueta {{ m.tipo }}">{{ m.tipo }}</span></td>
+      <td>{{ m.cantidad }}</td>
+      <td>{{ m.usuario }}</td>
+      <td>{{ m.nota if m.nota else '' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="estado-vacio">No hay movimientos que coincidan con los filtros.</p>
+{% endif %}
+{% endblock %}
